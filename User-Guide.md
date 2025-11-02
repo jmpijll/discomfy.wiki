@@ -1,451 +1,523 @@
-# User Guide 📖
+# User Guide
 
-Complete guide to using all DisComfy features for creating amazing AI art in Discord.
-
----
-
-## 🎨 Quick Start
-
-The fastest way to start:
-```
-/generate prompt:a beautiful sunset over mountains
-```
-
-That's it! DisComfy will generate an image and provide buttons for upscaling, editing, and animation.
+Complete guide to using DisComfy v2.0.
 
 ---
 
-## 📝 Available Commands
+## 🎯 Overview
 
-### Image Generation Commands
+DisComfy is a powerful Discord bot that integrates ComfyUI for professional AI image and video generation directly in Discord.
 
-#### `/generate` - Create AI Images
-Generate images using AI models with full customization.
+---
 
-**Basic Usage:**
+## 🚀 Getting Started
+
+### First Time Setup
+
+1. Ensure bot is invited to your server
+2. Type `/` in any channel to see commands
+3. Run `/help` for quick overview
+4. Try your first generation: `/generate prompt:a beautiful sunset`
+
+### Basic Workflow
+
+1. **Generate** - Create base image
+2. **Refine** - Edit with Qwen (fast) or Flux (quality)
+3. **Enhance** - Upscale for higher resolution
+4. **Animate** - Convert to video (optional)
+
+---
+
+## 📝 Commands
+
+### /generate
+
+Generate AI images with interactive setup.
+
+**Usage:**
 ```
 /generate prompt:your description here
 ```
 
-**Full Parameters:**
-- `prompt` (required) - Description of what to generate
-- `negative_prompt` (optional) - What to avoid in the image
-- `model` (optional) - AI model to use: `flux`, `flux_krea`, `hidream`
-- `width` (optional) - Image width (512-2048, default: 1024)
-- `height` (optional) - Image height (512-2048, default: 1024)
-- `steps` (optional) - Sampling steps (10-50, default: 30)
-- `cfg` (optional) - CFG scale (1-20, default: 5.0)
-- `batch_size` (optional) - Number of images (1-4, default: 1)
-- `seed` (optional) - Random seed for reproducibility
-- `lora` (optional) - LoRA model to use
-- `lora_strength` (optional) - LoRA strength (0.0-2.0, default: 1.0)
+**Parameters:**
+- `prompt` - Description of what to generate (required, 1-500 characters)
 
-**Examples:**
+**Interactive Setup:**
+After running the command, you'll see:
+
+1. **Model Selection** - Choose between:
+   - Flux - High-quality general purpose
+   - Flux Krea - Enhanced Flux with improved quality
+   - HiDream - Alternative model
+
+2. **LoRA Selection** - Choose optional LoRA:
+   - LoRAs organized by compatible model
+   - Adjust strength with modal
+
+3. **Settings Button** - Customize:
+   - Width (256-2048, default: 1024)
+   - Height (256-2048, default: 1024)
+   - Steps (1-50, default: 30)
+   - CFG Scale (1.0-20.0, default: 7.5)
+   - Seed (-1 for random)
+   - Batch Size (1-4, default: 1)
+
+4. **Generate Button** - Start generation
+
+**Example:**
 ```
-# Basic generation
-/generate prompt:a dragon flying through clouds
-
-# With negative prompt
-/generate prompt:beautiful portrait negative_prompt:blurry, distorted
-
-# With specific model
-/generate prompt:anime character model:flux_krea
-
-# Custom dimensions
-/generate prompt:landscape scene width:1920 height:1080
-
-# Batch generation
-/generate prompt:cat photos batch_size:4
-
-# With LoRA
-/generate prompt:artistic portrait lora:anime_style lora_strength:0.8
-
-# Reproducible with seed
-/generate prompt:sunset scene seed:12345
+/generate prompt:cyberpunk cityscape at night, neon lights, rain, detailed
 ```
 
-### Image Editing Commands
+---
 
-#### `/editflux` - High-Quality Editing
-Edit images using Flux Kontext for detailed, high-quality results.
+### /editflux
+
+High-quality image editing using Flux Kontext AI.
+
+**Usage:**
+```
+/editflux image:<upload> prompt:edit description
+```
 
 **Parameters:**
-- `image` (required) - Image to edit (attachment)
-- `prompt` (required) - Description of desired changes
-- `steps` (optional) - Sampling steps (10-50, default: 20)
-- `cfg` (optional) - CFG scale (1-10, default: 2.5)
-- `seed` (optional) - Random seed
+- `image` - Image to edit (required, upload file)
+- `prompt` - How to edit the image (required)
+- `steps` - Sampling steps (optional, 10-50, default: 20)
+
+**Best For:**
+- Detailed, high-quality edits
+- Complex changes
+- Final polishing
+- When you have time (1-3 minutes)
 
 **Examples:**
 ```
 /editflux image:photo.jpg prompt:add sunglasses and a hat
-/editflux image:portrait.png prompt:change background to beach scene steps:30
-/editflux image:car.jpg prompt:make it red and add racing stripes
+/editflux image:photo.jpg prompt:change background to mountains steps:30
+/editflux image:photo.jpg prompt:make it nighttime instead of day
 ```
 
-**Processing Time:** 1-3 minutes  
-**Best For:** Detailed edits, complex changes, high quality
+---
 
-#### `/editqwen` - Ultra-Fast Editing
-Edit images using Qwen 2.5 VL for quick results. Supports 1-3 images!
+### /editqwen
+
+Ultra-fast image editing using Qwen 2.5 VL AI.
+
+**Usage:**
+```
+/editqwen image:<upload> prompt:edit description
+```
 
 **Parameters:**
-- `image` (required) - Primary image to edit
-- `image2` (optional) - Second reference image  
-- `image3` (optional) - Third reference image (requires image2)
-- `prompt` (required) - Description of desired changes
-- `steps` (optional) - Sampling steps (4-20, default: 8)
+- `image` - Image to edit (required, upload file)
+- `prompt` - How to edit the image (required)
+- `steps` - Sampling steps (optional, 4-20, default: 8)
+
+**Best For:**
+- Rapid iteration
+- Testing ideas
+- Quick changes
+- Speed priority (30-60 seconds)
 
 **Examples:**
 ```
-# Single image (fast editing)
-/editqwen image:photo.jpg prompt:add sunglasses steps:8
-
-# Two images (style transfer/combination)
-/editqwen image:content.jpg image2:style.jpg prompt:apply style from image2
-
-# Three images (multi-reference)
-/editqwen image:base.jpg image2:ref1.jpg image3:ref2.jpg prompt:combine elements
+/editqwen image:photo.jpg prompt:change shirt color to blue steps:8
+/editqwen image:photo.jpg prompt:add flowers in background steps:12
+/editqwen image:photo.jpg prompt:make the character smile
 ```
 
-**Processing Time:** 30-60 seconds  
-**Best For:** Quick iterations, testing ideas, style transfer
+---
+
+### /status
+
+Check bot and ComfyUI status.
+
+**Usage:**
+```
+/status
+```
+
+**Shows:**
+- Bot version
+- Discord connection status
+- ComfyUI connection status
+- System information
+
+**Example Output:**
+```
+✅ Bot Status
+Version: v2.0.0
+Discord: Connected
+ComfyUI: Connected (http://localhost:8188)
+Uptime: 2 hours, 15 minutes
+```
+
+---
+
+### /help
+
+Get command help and information.
+
+**Usage:**
+```
+/help
+```
+
+**Shows:**
+- Command reference
+- Parameter information
+- Quick tips
+- Links to documentation
+
+---
+
+### /loras
+
+List available LoRA models.
+
+**Usage:**
+```
+/loras
+```
+
+**Shows:**
+- All available LoRAs
+- Organized by model type
+- How to use them in generations
+
+**Example Output:**
+```
+📚 Available LoRAs
+
+Flux LoRAs:
+• anime_style_v2
+• photorealistic_enhance
+• art_deco
+
+HiDream LoRAs:
+• landscape_enhance
+• portrait_v3
+```
 
 ---
 
 ## 🔘 Interactive Buttons
 
-After generating or uploading images, you'll see action buttons:
+Every generated image has action buttons that **anyone** can use:
 
 ### 🔍 Upscale Button
-Enhance image resolution with AI upscaling.
 
-**Click to open settings modal:**
-- **Upscale Ratio:** 2x, 4x, or 8x magnification
-- **Denoise Strength:** 0.1-1.0 (higher = more changes)
-- **Steps:** 10-50 (more = better quality)
-- **Prompt/Negative:** Optional text guidance
+Upscale image using AI super-resolution.
 
-**Examples:**
-- 2x upscale, low denoise (0.2) - Slight enhancement
-- 4x upscale, medium denoise (0.35) - Balanced quality
-- 8x upscale, high denoise (0.5) - Major enhancement
+**Options:**
+- **Upscale Ratio** - Choose 2x, 4x, or 8x
+- **Denoise Strength** - 0.1-1.0 (detail enhancement)
+- **Sampling Steps** - 10-50 (quality control)
+
+**When to Use:**
+- Final images for high resolution
+- Printing or large format
+- Detail enhancement
 
 **Tips:**
-- Start with 2x to test settings
-- Lower denoise preserves original better
-- Higher steps improve quality but take longer
+- 2x: Quick upscale for social media
+- 4x: Standard printing quality
+- 8x: Large format, maximum detail
+- Denoise 0.5: Balanced
+- Denoise 0.7-1.0: Strong enhancement
 
 ### ✏️ Flux Edit Button
-Opens Flux Kontext editing modal for high-quality edits.
 
-**Settings:**
-- **Edit Prompt:** What changes to make
-- **Steps:** 10-50 (default: 20)
-- **CFG:** 1-10 (default: 2.5)
+High-quality editing using Flux Kontext.
 
-**Best for:**
-- Detailed modifications
-- Adding/removing complex elements
-- High-quality results
+**Opens Modal:**
+- Edit prompt input
+- Sampling steps (10-50)
+
+**Best For:**
+- Final quality edits
+- Complex changes
+- Professional results
+
+**Example Prompts:**
+- "add dramatic lighting"
+- "change hair color to blue"
+- "add magical effects"
 
 ### ⚡ Qwen Edit Button
-Opens Qwen editing modal for ultra-fast edits.
 
-**Settings:**
-- **Edit Prompt:** What changes to make
-- **Steps:** 4-20 (default: 8)
+Ultra-fast editing using Qwen 2.5 VL.
 
-**Best for:**
+**Opens Modal:**
+- Edit prompt input
+- Sampling steps (4-20)
+
+**Best For:**
 - Quick iterations
 - Testing ideas
-- Style changes
-- Fast results
+- Rapid changes
+
+**Example Prompts:**
+- "make background darker"
+- "add smile"
+- "change shirt color"
 
 ### 🎬 Animate Button
-Convert image to smooth MP4 video.
 
-**Settings:**
-- **Animation Prompt:** How image should animate (optional)
-- **Frame Count:** 81, 121, or 161 frames
-  - 81 frames ≈ 2.7 seconds
-  - 121 frames ≈ 4 seconds (recommended)
-  - 161 frames ≈ 5.4 seconds
-- **Strength:** 0.1-1.0 (animation intensity)
-  - 0.3-0.5: Subtle movement
-  - 0.6-0.8: Moderate animation (default: 0.7)
-  - 0.9-1.0: Strong transformation
-- **Steps:** Sampling steps (default: 4)
+Convert image to video animation.
 
-**Examples:**
-```
-Animation Prompt: "the camera slowly zooms in"
-Animation Prompt: "gentle wind blowing through hair"
-Animation Prompt: "flowing water and moving clouds"
-Animation Prompt: (leave empty for automatic animation)
-```
+**Options:**
+- **Frame Count** - 81, 121, or 161 frames
+- **Strength** - 0.1-1.0 (animation intensity)
+- **Steps** - Quality control
+- **Animation Prompt** - Customize motion
+
+**Frame Counts:**
+- 81 frames: ~2 seconds (quick loop)
+- 121 frames: ~3 seconds (standard)
+- 161 frames: ~5 seconds (longer, dramatic)
+
+**Animation Prompt Examples:**
+- "slowly pan across the scene"
+- "camera zooms in on subject"
+- "gentle rotation"
+- "dynamic movement with parallax"
 
 **Tips:**
-- Descriptive prompts guide animation style
-- Empty prompt = automatic animation
-- Higher frame count = smoother but slower
-- Default strength (0.7) works well for most
-
-**Processing Time:** 2-10 minutes depending on settings
+- Test with 81 frames first
+- Simple movements work best
+- Videos take 2-10 minutes
+- Original prompt pre-filled (editable)
 
 ---
 
 ## 📊 Progress Tracking
 
-DisComfy shows real-time progress with detailed information:
+DisComfy provides real-time progress updates during generation:
 
 ### Progress Display
+
 ```
 🎨 Generating Image
-📊 67.5% ████████████████░░░░
-🔄 Sampling (27/40)
-⏱️ Elapsed: 32s | ETA: 16s
-Settings: 1024x1024 | Steps: 40 | CFG: 5.0
+📊 65.0% █████████████░░░░░░░
+🔄 Sampling (195/300)
+⏱️ Elapsed: 1m 23s | ETA: 48s
+🎯 Node: KSampler
+Settings: 1024x1024 | Steps: 30 | CFG: 7.5
 ```
 
-### Status Phases
-1. **⏳ Queued** - Waiting in ComfyUI queue
-   - Shows queue position
-   - Appears when ComfyUI is busy
+### Queue Status
 
-2. **🔄 Preparing** - Loading models and setup
-   - Initial phase
-   - Usually very quick
+When ComfyUI is busy:
 
-3. **🎨 Generating** - Active generation
-   - Shows step progress (e.g., 27/40)
-   - Percentage completion
-   - Time estimates
+```
+⏳ Queued - Position #2 in queue
+🔄 Other generations ahead: 1
+⏱️ Elapsed: 15s
+```
 
-4. **✅ Complete** - Generation finished
-   - Image/video ready
-   - Action buttons available
+### Features
+
+- **Real-time Updates** - Live percentage and ETA
+- **Step Tracking** - Current step / total steps
+- **Node Execution** - Which ComfyUI node is running
+- **Queue Position** - Your place in line
+- **Time Estimates** - Elapsed and remaining time
+- **Settings Display** - Your generation parameters
 
 ---
 
-## 🎯 Advanced Usage
+## 💡 Tips & Best Practices
 
-### Using LoRAs
+### Prompt Writing
 
-LoRAs (Low-Rank Adaptations) customize the AI model's style.
-
-**Find Available LoRAs:**
-Use `/generate` and interactive setup will show available LoRAs for selected model.
-
-**Using LoRAs:**
+**Be Specific:**
 ```
-# In command
-/generate prompt:portrait lora:anime_style lora_strength:0.8
-
-# Or use interactive model/LoRA selector
-/generate prompt:portrait
-# Then choose model and LoRA from dropdown
+❌ "a dog"
+✅ "a golden retriever puppy playing in a sunny garden, detailed fur, photorealistic"
 ```
 
-**LoRA Strength Guide:**
-- `0.3-0.5` - Subtle style influence
-- `0.6-0.8` - Moderate style (recommended)
-- `0.9-1.2` - Strong style
-- `1.3-2.0` - Maximum style (may overpower)
-
-### Batch Generation
-
-Generate multiple variations at once:
-
+**Use Style Descriptors:**
 ```
-/generate prompt:fantasy landscape batch_size:4
+• "photorealistic"
+• "anime style"
+• "oil painting"
+• "digital art"
+• "8k, highly detailed"
 ```
 
-**Benefits:**
-- Test different seeds automatically
-- Compare variations
-- Faster than generating individually
-
-**Considerations:**
-- Takes longer than single image
-- Uses more memory
-- All images use same parameters
-
-### Seed Usage for Reproducibility
-
-Seeds ensure reproducible generations:
-
+**Separate Concepts:**
 ```
-# First generation
-/generate prompt:dragon flying seed:12345
-# Creates specific dragon image
-
-# Reproduce exact image
-/generate prompt:dragon flying seed:12345
-# Creates identical image
+"subject, action, environment, lighting, style, quality"
+"dragon, flying, mountains, sunset, fantasy art, detailed"
 ```
 
-**Tips:**
-- No seed = random each time
-- Same seed + parameters = identical result
-- Use seeds to reproduce liked images
-- Vary other parameters with same seed for variations
+### Parameter Guidelines
 
-### Multi-Image Qwen Editing
+**Steps:**
+- 15-20: Fast, good quality
+- 25-30: Balanced (recommended)
+- 35-50: Maximum quality (slower)
 
-Combine multiple images for complex edits:
+**CFG Scale:**
+- 3-5: More creative, less adherence
+- 6-8: Balanced (recommended)
+- 9-15: Strict adherence (can oversaturate)
 
-**Style Transfer (2 images):**
-```
-/editqwen image:content.jpg image2:style_ref.jpg 
-prompt:apply the artistic style from image 2 to image 1
-```
+**Batch Size:**
+- 1: Single image
+- 2-4: Variations (different seeds)
 
-**Background Replacement (2 images):**
-```
-/editqwen image:subject.jpg image2:background.jpg
-prompt:place the subject in the new background
-```
+**Seed:**
+- -1: Random (default)
+- Specific number: Reproducible results
+- Same seed + params = similar result
 
-**Complex Composition (3 images):**
-```
-/editqwen image:base.jpg image2:element1.jpg image3:element2.jpg
-prompt:combine all three images harmoniously
-```
+### Editing Workflow
 
-**Tips:**
-- First image is the primary base
-- Additional images provide reference/style
-- Clear prompts describing desired combination work best
-- Works with Qwen only (not Flux)
+**Quick Iteration:**
+1. Generate base image
+2. Edit with Qwen (steps: 8) - Test ideas quickly
+3. Edit with Qwen again if needed
+4. Final edit with Flux (steps: 25) - Polish
+5. Upscale 4x - Final result
+
+**Quality Priority:**
+1. Generate with high steps (35-40)
+2. Edit with Flux (steps: 30-40)
+3. Upscale 8x with denoise 0.7
+4. Animate if desired
+
+### Upscaling Strategy
+
+**When to Upscale:**
+- Only upscale final images
+- After all edits complete
+- For printing or high-res needs
+
+**Denoise Guide:**
+- 0.1-0.3: Minimal change
+- 0.4-0.6: Balanced (recommended)
+- 0.7-1.0: Strong enhancement
+
+### Video Generation
+
+**Best Practices:**
+- Start with 81 frames to test
+- Use simple animation prompts
+- Generate videos during off-peak
+- Videos take 2-10 minutes
+- Don't spam video generation
+
+**Animation Prompts:**
+- Keep it simple
+- Describe camera movement
+- Avoid scene changes
+- Test before long renders
 
 ---
 
-## 🌟 Creative Workflows
+## 🎯 Use Cases
 
-### Quick Iteration Workflow
-1. Generate base image: `/generate prompt:your idea`
-2. Quick edit: Click **⚡ Qwen Edit** → refine
-3. Repeat step 2 until satisfied
-4. Final quality: Click **✏️ Flux Edit** → polish
-5. Upscale: Click **🔍 Upscale** → 4x enhancement
+### Character Design
 
-### High-Quality Workflow
-1. Generate with high steps: `/generate prompt:your idea steps:50`
-2. Edit with Flux: Click **✏️ Flux Edit** → detailed changes
-3. Upscale high quality: Click **🔍 Upscale** → 4x, steps:50
-4. Animate: Click **🎬 Animate** → 161 frames
+1. Generate base: `/generate prompt:character concept, detailed`
+2. Refine features: Qwen edits for quick changes
+3. Final details: Flux edit for quality
+4. Upscale: 4x for portfolio
 
-### Batch Comparison Workflow
-1. Generate variations: `/generate prompt:your idea batch_size:4`
-2. Choose best result
-3. Click **🔍 Upscale** on best image
-4. Use upscaled as base for further work
+### Landscape Art
 
-### Style Exploration Workflow
-1. Generate base: `/generate prompt:portrait`
-2. Try different LoRAs with same seed:
-   ```
-   /generate prompt:portrait lora:style1 seed:12345
-   /generate prompt:portrait lora:style2 seed:12345
-   /generate prompt:portrait lora:style3 seed:12345
-   ```
-3. Compare results, choose favorite style
-4. Create final with chosen LoRA + high settings
+1. Generate: Wide aspect (1344x768)
+2. Iterate: Qwen for composition changes
+3. Polish: Flux for detail enhancement
+4. Animate: Slow pan across scene
+
+### Logo/Design
+
+1. Generate: Simple, clear prompt
+2. Iterate: Multiple Qwen edits
+3. Final: Flux edit for perfection
+4. Upscale: 4x for print
+
+### Concept Art
+
+1. Generate: Multiple variations (batch_size:4)
+2. Pick best: Choose favorite
+3. Refine: Edit to add details
+4. Upscale: 8x for presentation
 
 ---
 
-## 💡 Pro Tips
+## ⚠️ Limitations
 
-### Getting Better Results
+### Rate Limiting
 
-**Prompt Writing:**
-- Be specific and descriptive
-- Include style keywords (e.g., "digital art", "photorealistic")
-- Mention lighting, mood, perspective
-- Use negative prompts to avoid unwanted elements
+- Configurable per-user limits
+- Prevents spam and abuse
+- Contact admin if blocked
+- Check `/status` for limits
 
-**Quality Settings:**
-- More steps = better quality but slower
-- CFG 5-7 for most cases
-- Try lower CFG (2-4) if output is oversaturated
-- Try higher CFG (8-10) if output lacks detail
+### File Sizes
 
-**Model Selection:**
-- **Flux** - General purpose, reliable
-- **Flux Krea** - Enhanced quality, creative
-- **HiDream** - Specific artistic styles
+- Images: Up to 25MB upload
+- Generated: Varies by resolution
+- Videos: Can be large (50-200MB)
+- Auto-cleanup after 100 files
 
-### Troubleshooting Generations
+### Generation Times
 
-**Prompt Ignored:**
-- Increase CFG scale
-- Add more descriptive words
-- Try negative prompt to exclude unwanted elements
+- Images: ~30 seconds
+- Edits (Qwen): 30-60 seconds
+- Edits (Flux): 1-3 minutes
+- Upscale: ~45 seconds
+- Video: 2-10 minutes
+- Queue times: Varies
 
-**Low Quality Output:**
-- Increase steps (30-50)
-- Check if correct model selected
-- Ensure ComfyUI has proper models installed
+### ComfyUI Requirements
 
-**Generation Fails:**
-- Check prompt length (<1000 characters)
-- Verify dimensions are valid (512-2048)
-- Check ComfyUI is running
-- Review bot logs for errors
-
-**Slow Generation:**
-- Reduce batch size
-- Lower steps temporarily
-- Check ComfyUI system resources
-- Verify no other heavy tasks running
+- Must have required models
+- Custom nodes needed for some workflows
+- Enough VRAM for generation
+- Stable network connection
 
 ---
 
-## 🤝 Sharing and Collaboration
+## 🆘 Common Issues
 
-### Universal Button Access
-**Anyone can use buttons on any generation!**
+### "Generation timed out"
 
-Benefits:
-- Team members can upscale each other's work
-- Collaborative editing workflows
-- Share generations and let others enhance
+**Solution:** Increase timeout in config or reduce complexity
 
-Example collaboration:
-1. User A generates base image
-2. User B clicks **⚡ Qwen Edit** to add elements
-3. User C clicks **🔍 Upscale** for final quality
-4. User D clicks **🎬 Animate** to create video
+### "Commands not appearing"
 
-### Buttons Never Expire
-Unlike typical Discord bots:
-- Buttons work forever (until bot restarts)
-- Can return to old generations
-- Build on previous work anytime
+**Solution:** Wait 1-2 minutes or restart bot
 
----
+### "Rate limited"
 
-## 📚 Command Reference Quick Table
+**Solution:** Wait for window to reset or contact admin
 
-| Command | Purpose | Speed | Best For |
-|---------|---------|-------|----------|
-| `/generate` | Create images | 30s-2m | New images |
-| `/editflux` | High-quality edit | 1-3m | Detailed changes |
-| `/editqwen` | Fast edit | 30-60s | Quick iterations |
-| 🔍 Upscale | Enhance resolution | 45s-2m | Final quality |
-| 🎬 Animate | Create video | 2-10m | Bring images to life |
+### "Workflow failed"
+
+**Solution:** Check ComfyUI has required models
+
+### Progress stuck
+
+**Solution:** Normal if queued, otherwise check ComfyUI
+
+See **[[Troubleshooting]]** for detailed solutions.
 
 ---
 
-## 🎯 Next Steps
+## 📚 Next Steps
 
-- **[[Custom Workflows]]** - Create specialized workflows
-- **[[Troubleshooting]]** - Solve common issues
-- **[[FAQ]]** - Frequently asked questions
-- **[[Developer Guide]]** - Integrate new features
+- **[[Usage Examples]]** - Practical examples and workflows
+- **[[Features]]** - Detailed feature documentation
+- **[[Troubleshooting]]** - Common issues and solutions
+- **[[Configuration Guide]]** - Customize bot settings
+- **[[Custom Workflows]]** - Create your own workflows
 
 ---
 
-**🎨 Ready to create? Start experimenting with `/generate`!**
-
+**🎨 Ready to create amazing art? Start with `/generate` and explore!**
